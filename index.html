@@ -5,71 +5,640 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176b45">
   <title>Calculadora de IMC</title>
+
   <style>
-    :root{--green:#176b45;--deep:#104d34;--mint:#e8f5ed;--lime:#c9e8d3;--ink:#17352a;--muted:#5e7569;--white:#fff;--line:#d7e7dc;--shadow:0 18px 55px #0b3d2818}
-    *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f5fbf6 0%,#eaf5ed 55%,#f7fbf7 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    .page{max-width:1120px;margin:auto;padding:42px 24px 56px}.topline{display:flex;align-items:center;gap:10px;color:var(--green);font-size:.82rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.leaf{width:31px;height:31px;display:grid;place-items:center;background:var(--lime);border-radius:11px;font-size:17px}
-    header{margin:25px 0 30px;max-width:760px}h1{font-size:clamp(2.25rem,5vw,3.5rem);letter-spacing:-.055em;line-height:1.03;margin:0 0 15px;color:var(--deep)}header p{font-size:1.08rem;line-height:1.65;color:var(--muted);margin:0}
-    .layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:22px;align-items:stretch}.card{background:#ffffffed;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}.card h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 8px}.sub{margin:0 0 25px;color:var(--muted);font-size:.92rem;line-height:1.5}
-    .field{margin:0 0 20px}.field label{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px}.input-wrap{position:relative}.input-wrap input{width:100%;padding:15px 55px 15px 15px;border:1px solid #cadbd0;border-radius:12px;background:#fbfefc;color:var(--ink);font:inherit;font-size:1rem;outline:none;transition:.18s}.input-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 4px #176b4518}.unit{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;font-weight:650}
-    button{border:0;border-radius:12px;background:var(--green);color:#fff;width:100%;padding:15px 18px;font:inherit;font-weight:750;cursor:pointer;transition:background .18s,transform .18s}button:hover{background:var(--deep);transform:translateY(-1px)}button:focus-visible{outline:3px solid #8ac5a1;outline-offset:3px}.hint{font-size:.78rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
-    .result{margin-top:22px;border-radius:15px;padding:18px;background:var(--mint);border:1px solid #cfe6d6;min-height:124px}.result-label{font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750}.result-row{display:flex;align-items:baseline;gap:10px;margin:5px 0}.number{font-size:2.45rem;line-height:1;font-weight:800;letter-spacing:-.06em;color:var(--green)}.category{font-weight:750;color:var(--deep)}.result p{margin:8px 0 0;color:#496457;font-size:.88rem;line-height:1.5}.error{color:#a52828!important;font-weight:650}
-    .info{padding:30px;display:flex;flex-direction:column}.formula{display:flex;align-items:center;gap:12px;padding:15px 17px;margin:14px 0 26px;background:#f3faf5;border-radius:14px;color:var(--green);font-weight:800}.formula small{display:block;color:var(--muted);font-weight:550;margin-top:3px}.formula-mark{font-size:1.35rem;background:#d9efdf;border-radius:10px;padding:9px 12px}.scale-title{font-size:.8rem;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;flex:1}.band{border-radius:14px;padding:14px 10px 12px;background:#f6f9f7;border:1px solid #e3ece6;display:flex;flex-direction:column;align-items:center;text-align:center;transition:.2s}.band.active{border-color:var(--green);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green);transform:translateY(-3px)}.band strong{font-size:.83rem;line-height:1.35;min-height:38px}.band span{font-size:.72rem;color:var(--muted);margin-top:3px}.person{height:118px;width:66px;margin:8px 0 10px;position:relative;--w:37px}.person::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:25px;height:25px;border-radius:50%;background:#b8d4c1}.person::after{content:"";position:absolute;top:27px;left:50%;transform:translateX(-50%);width:var(--w);height:70px;border-radius:45% 45% 30% 30% / 20% 20% 18% 18%;background:#b8d4c1;box-shadow:-11px 53px 0 -7px #b8d4c1,11px 53px 0 -7px #b8d4c1,-22px 17px 0 -8px #b8d4c1,22px 17px 0 -8px #b8d4c1}.person.p2{--w:43px}.person.p3{--w:51px}.person.p4{--w:59px}.tag{font-size:.69rem!important;font-weight:750;color:var(--deep)!important;background:#e5f1e9;padding:5px 7px;border-radius:7px;line-height:1.2;min-height:28px;display:flex;align-items:center;justify-content:center}
-    .note{margin:19px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.79rem;line-height:1.5}.footer{margin:24px 0 0;text-align:center;color:#70877a;font-size:.78rem}
-    @media(max-width:760px){.page{padding:28px 16px 40px}.layout{grid-template-columns:1fr}.card{padding:22px}.info{min-height:435px}.scale{gap:6px}.band{padding:12px 5px}.band strong{font-size:.73rem}.person{transform:scale(.85);margin:2px 0 4px}}
-    @media(max-width:390px){.scale{grid-template-columns:repeat(2,1fr)}.band{min-height:175px}.person{height:95px}}
+    :root {
+      --green: #176b45;
+      --deep: #104d34;
+      --mint: #e8f5ed;
+      --lime: #c9e8d3;
+      --ink: #17352a;
+      --muted: #5e7569;
+      --line: #d7e7dc;
+      --shadow: 0 18px 55px #0b3d2818;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(140deg, #f5fbf6, #eaf5ed 55%, #f7fbf7);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: auto;
+      padding: 42px 24px 56px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .leaf {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      border-radius: 11px;
+      font-size: 17px;
+    }
+
+    header {
+      max-width: 760px;
+      margin: 25px 0 30px;
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      color: var(--deep);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      letter-spacing: -0.055em;
+      line-height: 1.03;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card {
+      padding: 28px;
+      background: #ffffffed;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 15px 55px 15px 15px;
+      border: 1px solid #cadbd0;
+      border-radius: 12px;
+      background: #fbfefc;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px #176b4518;
+    }
+
+    .unit {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.18s;
+    }
+
+    button:hover {
+      background: var(--deep);
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8ac5a1;
+      outline-offset: 3px;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .result {
+      min-height: 124px;
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid #cfe6d6;
+      border-radius: 15px;
+      background: var(--mint);
+    }
+
+    .result-label {
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 5px 0;
+    }
+
+    .number {
+      color: var(--green);
+      font-size: 2.45rem;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .category {
+      color: var(--deep);
+      font-weight: 750;
+    }
+
+    .result p {
+      margin: 8px 0 0;
+      color: #496457;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .error {
+      color: #a52828 !important;
+      font-weight: 650;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .formula {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 26px;
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: #f3faf5;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .formula small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-weight: 550;
+    }
+
+    .formula-mark {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #d9efdf;
+      font-size: 1.35rem;
+    }
+
+    .scale-title {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scale {
+      display: grid;
+      flex: 1;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .band {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 10px 12px;
+      border: 1px solid #e3ece6;
+      border-radius: 14px;
+      background: #f6f9f7;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .band.active {
+      transform: translateY(-3px);
+      border-color: var(--green);
+      background: var(--mint);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .band strong {
+      min-height: 38px;
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .band span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .person {
+      position: relative;
+      width: 66px;
+      height: 118px;
+      margin: 8px 0 10px;
+      --w: 37px;
+    }
+
+    .person::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 25px;
+      height: 25px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #b8d4c1;
+      content: "";
+    }
+
+    .person::after {
+      position: absolute;
+      top: 27px;
+      left: 50%;
+      width: var(--w);
+      height: 70px;
+      transform: translateX(-50%);
+      border-radius: 45% 45% 30% 30% / 20% 20% 18% 18%;
+      background: #b8d4c1;
+      box-shadow:
+        -11px 53px 0 -7px #b8d4c1,
+        11px 53px 0 -7px #b8d4c1,
+        -22px 17px 0 -8px #b8d4c1,
+        22px 17px 0 -8px #b8d4c1;
+      content: "";
+    }
+
+    .person.p2 {
+      --w: 43px;
+    }
+
+    .person.p3 {
+      --w: 51px;
+    }
+
+    .person.p4 {
+      --w: 59px;
+    }
+
+    .tag {
+      display: flex;
+      min-height: 28px;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: #e5f1e9;
+      color: var(--deep) !important;
+      font-size: 0.69rem !important;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .note {
+      margin: 19px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin: 24px 0 0;
+      color: #70877a;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 28px 16px 40px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .info {
+        min-height: 435px;
+      }
+
+      .scale {
+        gap: 6px;
+      }
+
+      .band {
+        padding: 12px 5px;
+      }
+
+      .band strong {
+        font-size: 0.73rem;
+      }
+
+      .person {
+        margin: 2px 0 4px;
+        transform: scale(0.85);
+      }
+    }
+
+    @media (max-width: 390px) {
+      .scale {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .band {
+        min-height: 175px;
+      }
+
+      .person {
+        height: 95px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main class="page">
-    <div class="topline"><span class="leaf" aria-hidden="true">✦</span> Bienestar en perspectiva</div>
-    <header><h1>Conocé tu índice de masa corporal</h1><p>Ingresá tu peso y tu altura para obtener una estimación de tu IMC y conocer en qué rango se encuentra.</p></header>
+    <div class="topline">
+      <span class="leaf" aria-hidden="true">✦</span>
+      Bienestar en perspectiva
+    </div>
+
+    <header>
+      <h1>Conocé tu índice de masa corporal</h1>
+      <p>
+        Ingresá tu peso y tu altura para obtener una estimación de tu IMC
+        y conocer en qué rango se encuentra.
+      </p>
+    </header>
+
     <section class="layout" aria-label="Calculadora y escala del IMC">
       <form class="card" id="bmi-form" novalidate>
-        <h2>Calculá tu IMC</h2><p class="sub">Usá tu peso actual y tu altura en metros.</p>
-        <div class="field"><label for="weight">Peso</label><div class="input-wrap"><input id="weight" name="weight" type="number" inputmode="decimal" min="1" max="500" step="any" placeholder="Por ejemplo, 70" required><span class="unit">kg</span></div></div>
-        <div class="field"><label for="height">Altura</label><div class="input-wrap"><input id="height" name="height" type="number" inputmode="decimal" min="0.5" max="2.7" step="any" placeholder="Por ejemplo, 1.65" required><span class="unit">m</span></div></div>
-        <button type="submit">Calcular mi IMC</button>
-        <p class="hint">Fórmula: peso (kg) ÷ altura² (m). Usá punto o coma para los decimales.</p>
-        <div class="result" id="result" aria-live="polite"><span class="result-label">Tu resultado</span><div class="result-row"><span class="number">—</span></div><p>Completá los dos campos y calculá tu IMC.</p></div>
-      </form>
-      <section class="card info" aria-labelledby="scale-heading">
-        <h2 id="scale-heading">Cómo se interpreta</h2><p class="sub">El IMC es una relación entre el peso y la altura.</p>
-        <div class="formula"><span class="formula-mark">IMC</span><span>Peso ÷ altura²<small>Por ejemplo: 70 ÷ (1,65 × 1,65) = 25,7</small></span></div>
-        <p class="scale-title">Rangos de referencia para adultos</p>
-        <div class="scale" id="scale">
-          <div class="band" data-band="under"><strong>Menos de 18,5</strong><span>Bajo peso</span><div class="person p1" aria-hidden="true"></div><span class="tag">Debajo del rango</span></div>
-          <div class="band" data-band="normal"><strong>18,5 a 24,9</strong><span>Rango saludable</span><div class="person p2" aria-hidden="true"></div><span class="tag">Rango de referencia</span></div>
-          <div class="band" data-band="over"><strong>25 a 29,9</strong><span>Sobrepeso</span><div class="person p3" aria-hidden="true"></div><span class="tag">Sobrepeso</span></div>
-          <div class="band" data-band="obese"><strong>30 o más</strong><span>Obesidad</span><div class="person p4" aria-hidden="true"></div><span class="tag">Obesidad</span></div>
+        <h2>Calculá tu IMC</h2>
+        <p class="sub">Usá tu peso actual y tu altura en metros.</p>
+
+        <div class="field">
+          <label for="weight">Peso</label>
+          <div class="input-wrap">
+            <input
+              id="weight"
+              name="weight"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="500"
+              step="any"
+              placeholder="Por ejemplo, 70"
+              required
+            >
+            <span class="unit">kg</span>
+          </div>
         </div>
-        <p class="note">El IMC es una guía general y no mide directamente la grasa corporal. La interpretación puede variar según la edad, el embarazo y otras condiciones; consultá con un profesional de salud si tenés dudas.</p>
+
+        <div class="field">
+          <label for="height">Altura</label>
+          <div class="input-wrap">
+            <input
+              id="height"
+              name="height"
+              type="number"
+              inputmode="decimal"
+              min="0.5"
+              max="2.7"
+              step="any"
+              placeholder="Por ejemplo, 1.65"
+              required
+            >
+            <span class="unit">m</span>
+          </div>
+        </div>
+
+        <button type="submit">Calcular mi IMC</button>
+
+        <p class="hint">
+          Fórmula: peso (kg) ÷ altura² (m). Usá punto o coma para los decimales.
+        </p>
+
+        <div class="result" id="result" aria-live="polite">
+          <span class="result-label">Tu resultado</span>
+          <div class="result-row">
+            <span class="number">—</span>
+          </div>
+          <p>Completá los dos campos y calculá tu IMC.</p>
+        </div>
+      </form>
+
+      <section class="card info" aria-labelledby="scale-heading">
+        <h2 id="scale-heading">Cómo se interpreta</h2>
+        <p class="sub">El IMC es una relación entre el peso y la altura.</p>
+
+        <div class="formula">
+          <span class="formula-mark">IMC</span>
+          <span>
+            Peso ÷ altura²
+            <small>Por ejemplo: 70 ÷ (1,65 × 1,65) = 25,7</small>
+          </span>
+        </div>
+
+        <p class="scale-title">Rangos de referencia para adultos</p>
+
+        <div class="scale" id="scale">
+          <div class="band" data-band="under">
+            <strong>Menos de 18,5</strong>
+            <span>Bajo peso</span>
+            <div class="person p1" aria-hidden="true"></div>
+            <span class="tag">Debajo del rango</span>
+          </div>
+
+          <div class="band" data-band="normal">
+            <strong>18,5 a 24,9</strong>
+            <span>Rango saludable</span>
+            <div class="person p2" aria-hidden="true"></div>
+            <span class="tag">Rango de referencia</span>
+          </div>
+
+          <div class="band" data-band="over">
+            <strong>25 a 29,9</strong>
+            <span>Sobrepeso</span>
+            <div class="person p3" aria-hidden="true"></div>
+            <span class="tag">Sobrepeso</span>
+          </div>
+
+          <div class="band" data-band="obese">
+            <strong>30 o más</strong>
+            <span>Obesidad</span>
+            <div class="person p4" aria-hidden="true"></div>
+            <span class="tag">Obesidad</span>
+          </div>
+        </div>
+
+        <p class="note">
+          El IMC es una guía general y no mide directamente la grasa corporal.
+          La interpretación puede variar según la edad, el embarazo y otras
+          condiciones; consultá con un profesional de salud si tenés dudas.
+        </p>
       </section>
     </section>
+
     <p class="footer">Una referencia para cuidar tu bienestar.</p>
   </main>
+
   <script>
-    const form = document.getElementById('bmi-form');
-    const result = document.getElementById('result');
-    const bands = [...document.querySelectorAll('.band')];
-    const parseValue = (input) => Number(input.value.trim().replace(',', '.'));
-    form.addEventListener('submit', (event) => {
+    const form = document.getElementById("bmi-form");
+    const result = document.getElementById("result");
+    const bands = [...document.querySelectorAll(".band")];
+
+    function parseValue(input) {
+      return Number(input.value.trim().replace(",", "."));
+    }
+
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
+
       const weight = parseValue(form.elements.weight);
       const height = parseValue(form.elements.height);
-      bands.forEach((band) => band.classList.remove('active'));
-      if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0 || height > 2.7 || weight > 500) {
-        result.innerHTML = '<span class="result-label">Revisá los datos</span><div class="result-row"><span class="category error">Ingresá un peso y una altura válidos.</span></div><p>El peso debe ser mayor que 0 kg y la altura debe estar entre 0,5 y 2,7 m.</p>';
+
+      bands.forEach(function (band) {
+        band.classList.remove("active");
+      });
+
+      if (
+        !Number.isFinite(weight) ||
+        !Number.isFinite(height) ||
+        weight <= 0 ||
+        height <= 0 ||
+        height > 2.7 ||
+        weight > 500
+      ) {
+        result.innerHTML = `
+          <span class="result-label">Revisá los datos</span>
+          <div class="result-row">
+            <span class="category error">
+              Ingresá un peso y una altura válidos.
+            </span>
+          </div>
+          <p>
+            El peso debe ser mayor que 0 kg y la altura debe estar
+            entre 0,5 y 2,7 m.
+          </p>
+        `;
         return;
       }
+
       const bmi = weight / (height * height);
-      let key, category, detail;
-      if (bmi < 18.5) { key = 'under'; category = 'Bajo peso'; detail = 'El resultado está por debajo del rango de referencia para adultos.'; }
-      else if (bmi < 25) { key = 'normal'; category = 'Rango saludable'; detail = 'El resultado está dentro del rango de referencia para adultos.'; }
-      else if (bmi < 30) { key = 'over'; category = 'Sobrepeso'; detail = 'El resultado está por encima del rango de referencia para adultos.'; }
-      else { key = 'obese'; category = 'Obesidad'; detail = 'El resultado está en el rango de obesidad según la escala para adultos.'; }
-      document.querySelector(`[data-band="${key}"]`).classList.add('active');
-      result.innerHTML = `<span class="result-label">Tu índice de masa corporal</span><div class="result-row"><span class="number">${bmi.toFixed(1).replace('.', ',')}</span><span class="category">${category}</span></div><p>${detail}</p>`;
+
+      let key;
+      let category;
+      let detail;
+
+      if (bmi < 18.5) {
+        key = "under";
+        category = "Bajo peso";
+        detail = "El resultado está por debajo del rango de referencia para adultos.";
+      } else if (bmi < 25) {
+        key = "normal";
+        category = "Rango saludable";
+        detail = "El resultado está dentro del rango de referencia para adultos.";
+      } else if (bmi < 30) {
+        key = "over";
+        category = "Sobrepeso";
+        detail = "El resultado está por encima del rango de referencia para adultos.";
+      } else {
+        key = "obese";
+        category = "Obesidad";
+        detail = "El resultado está en el rango de obesidad según la escala para adultos.";
+      }
+
+      document
+        .querySelector(`[data-band="${key}"]`)
+        .classList.add("active");
+
+      result.innerHTML = `
+        <span class="result-label">Tu índice de masa corporal</span>
+        <div class="result-row">
+          <span class="number">${bmi.toFixed(1).replace(".", ",")}</span>
+          <span class="category">${category}</span>
+        </div>
+        <p>${detail}</p>
+      `;
     });
   </script>
 </body>
